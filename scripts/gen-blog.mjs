@@ -9,9 +9,13 @@ import { dirname } from "node:path";
 // রুট পেজের ডেটা — dump-data.ts অ্যাপের নিজের হিসাব থেকে বানিয়ে দেয়
 const routesPath = new URL("../dist/routes-data.json", import.meta.url);
 const ROUTES = existsSync(routesPath) ? JSON.parse(readFileSync(routesPath, "utf8")) : [];
+const corridorsPath = new URL("../dist/corridors-data.json", import.meta.url);
+const CORRIDORS = existsSync(corridorsPath) ? JSON.parse(readFileSync(corridorsPath, "utf8")) : [];
+const stationsPath = new URL("../dist/stations-data.json", import.meta.url);
+const MSTATIONS = existsSync(stationsPath) ? JSON.parse(readFileSync(stationsPath, "utf8")) : [];
 
 const SITE = "https://cryptowebbuild.github.io/varathik";
-const UPDATED = "২০২৬-১১-২৬";
+const UPDATED = "২০২৬-১১-২৯";
 
 // ---------- ভাড়ার নিয়ম (অ্যাপের সঙ্গে হুবহু এক) ----------
 const busFare = (km) => Math.max(10, Math.round(km * 2.7));
@@ -347,7 +351,7 @@ const indexPage = `<!doctype html>
 </head>
 <body>
 <header><div class="in">
-<a class="logo" href="${SITE}/"><img src="${SITE}/icon.svg" alt="" />ভাড়াঠিক<span class="q">?</span></a>
+<a class="logo" href="${SITE}/"><img src="${SITE}/icon.svg" alt="" /><span>ভাড়াঠিক<span class="q">?</span></span></a>
 <a class="cta" href="${SITE}/">অ্যাপে ভাড়া দেখুন</a>
 </div></header>
 <main>
@@ -356,10 +360,109 @@ const indexPage = `<!doctype html>
 ${ARTICLES.map((x) => `<a class="card" href="${SITE}/blog/${x.slug}/"><strong>${x.title}</strong><span>${x.description}</span></a>`).join("\n")}
 <h2>জনপ্রিয় রুটের ভাড়া</h2>
 ${ROUTES.map((x) => `<a class="card" href="${SITE}/route/${x.slug}/"><strong>${x.fromBn} → ${x.toBn} ভাড়া</strong><span>সবচেয়ে সস্তা: ${x.cheapest.titleBn} ৳${x.cheapest.fare} · বাস, মেট্রো, CNG, রিকশা তুলনা</span></a>`).join("\n")}
+<h2>বাস করিডর গাইড</h2>
+<a class="card" href="${SITE}/bus/"><strong>সব বাস করিডর — ${CORRIDORS.length}টি রুটের স্টপ ও ভাড়া</strong><span>প্রতিটা করিডরের সব স্টপ আর স্টপভিত্তিক ভাড়ার পূর্ণ চার্ট</span></a>
+<h2>মেট্রো স্টেশন গাইড</h2>
+<a class="card" href="${SITE}/metro/"><strong>সব মেট্রো স্টেশন — ${MSTATIONS.length}টি স্টেশন</strong><span>প্রতিটা স্টেশন থেকে বাকি সব স্টেশনের ভাড়া, কার্ডের ছাড়সহ</span></a>
 <a class="appcta" href="${SITE}/">অ্যাপে যেকোনো রুটের ভাড়া দেখুন →</a>
 </main>
 <footer>ভাড়াঠিক? — ঠকবেন না, জেনে উঠুন। তৈরি: <a href="https://cryptowebbuild.com/">CryptoWebBuild</a></footer>
 <a class="sticky-cta" href="${SITE}/">অ্যাপে যেকোনো রুটের ভাড়া দেখুন</a>
+</body>
+</html>`;
+
+
+// ---------- বাস করিডর পেজ ----------
+const head = (title, desc, url) => `<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title>
+<meta name="description" content="${desc}" />
+<link rel="canonical" href="${url}" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${desc}" />
+<meta property="og:image" content="${SITE}/og.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="${SITE}/icon.svg" />
+<style>${CSS}</style>
+</head>`;
+const headerHtml = `<header><div class="in">
+<a class="logo" href="${SITE}/"><img src="${SITE}/icon.svg" alt="" /><span>ভাড়াঠিক<span class="q">?</span></span></a>
+<a class="cta" href="${SITE}/">অ্যাপে ভাড়া দেখুন</a>
+</div></header>`;
+const footerHtml = `<footer>ভাড়াঠিক? — ঠকবেন না, জেনে উঠুন। তৈরি: <a href="https://cryptowebbuild.com/">CryptoWebBuild</a></footer>`;
+
+const busPage = (c) => `${head(`${c.nameBn} বাস রুট — সব স্টপ ও ভাড়ার চার্ট | ভাড়াঠিক?`, `${c.nameBn} করিডরের সব স্টপ, স্টপভিত্তিক BRTA ভাড়া চার্ট ও বাসের তালিকা। মোট দূরত্ব ${c.totalKm} কিমি, ${c.stopsBn.length}টি স্টপ।`, `${SITE}/bus/${c.slug}/`)}
+<body>
+${headerHtml}
+<main>
+<p><a href="${SITE}/bus/">← সব বাস করিডর</a> · আপডেট: ${UPDATED}</p>
+<h1>${c.nameBn} বাস রুট: সব স্টপ ও ভাড়া</h1>
+<p><strong>${c.firstBn} → ${c.lastBn}</strong> — মোট দূরত্ব ${c.totalKm} কিমি, মোট ${c.stopsBn.length}টি স্টপ। এই করিডরে চলা বাসের উদাহরণ: ${c.examples.join(", ")}। ভাড়া BRTA রেটে (কিমি প্রতি ৳২.৭০, সর্বনিম্ন ৳১০) হিসাব করা।</p>
+<h2>রুটের ধারা</h2>
+<p>${c.stopsBn.join(" → ")}</p>
+<h2>স্টপভিত্তিক ভাড়া চার্ট</h2>
+<p>${c.firstBn} থেকে ওঠলে প্রতিটা স্টপের ভাড়া:</p>
+<div class="tw"><table><tr><th>স্টপ</th><th>দূরত্ব</th><th>ভাড়া</th></tr>
+${c.chart.map((r) => `<tr><td>${r.stopBn}</td><td>${r.km} কিমি</td><td>৳${r.fare}</td></tr>`).join("\n")}
+</table></div>
+<p class="note">চার্টের ভাড়া BRTA রেটে হিসাব করা — অফিসিয়াল স্টপভিত্তিক তালিকা নয়। বাসে ওঠার আগে কন্ডাক্টরের চার্টের সঙ্গে মিলিয়ে নিন।</p>
+<a class="appcta" href="${SITE}/?from=${c.firstId}&to=${c.lastId}&lang=bn">অ্যাপে ${c.firstBn} → ${c.lastBn} ভাড়া দেখুন →</a>
+</main>
+${footerHtml}
+<a class="sticky-cta" href="${SITE}/?from=${c.firstId}&to=${c.lastId}&lang=bn">অ্যাপে এই রুটের ভাড়া দেখুন</a>
+</body>
+</html>`;
+
+const busIndex = `${head("ঢাকার সব বাস করিডর — স্টপ ও ভাড়ার চার্ট | ভাড়াঠিক?", "ঢাকার ৩০টি প্রধান বাস করিডরের সব স্টপ আর স্টপভিত্তিক ভাড়ার চার্ট এক জায়গায়।", `${SITE}/bus/`)}
+<body>
+${headerHtml}
+<main>
+<h1>ঢাকার বাস করিডরসমূহ</h1>
+<p>প্রতিটা করিডরের সব স্টপ আর স্টপভিত্তিক ভাড়ার পূর্ণ চার্ট — কোন করিডর দেখতে চান বেছে নিন।</p>
+${CORRIDORS.map((c) => `<a class="card" href="${SITE}/bus/${c.slug}/"><strong>${c.nameBn}</strong><span>${c.firstBn} → ${c.lastBn} · ${c.stopsBn.length}টি স্টপ · ${c.totalKm} কিমি</span></a>`).join("\n")}
+<a class="appcta" href="${SITE}/">অ্যাপে যেকোনো রুটের ভাড়া দেখুন →</a>
+</main>
+${footerHtml}
+<a class="sticky-cta" href="${SITE}/">অ্যাপে যেকোনো রুটের ভাড়া দেখুন</a>
+</body>
+</html>`;
+
+// ---------- মেট্রো স্টেশন পেজ ----------
+const metroPage = (st) => `${head(`${st.bn} মেট্রো স্টেশন — সব স্টেশনের ভাড়া | ভাড়াঠিক?`, `${st.bn} স্টেশন থেকে বাকি সব স্টেশনের মেট্রো ভাড়া, MRT/Rapid Pass-এর ১০% ছাড়সহ।`, `${SITE}/metro/${st.id}/`)}
+<body>
+${headerHtml}
+<main>
+<p><a href="${SITE}/metro/">← সব মেট্রো স্টেশন</a> · আপডেট: ${UPDATED}</p>
+<h1>${st.bn} মেট্রো স্টেশন: ভাড়ার তালিকা</h1>
+<p>MRT-6 লাইনের স্টেশন — উত্তরা নর্থ থেকে ${st.kmFromStart} কিমি দূরে।${st.assigned.length ? ` এই স্টেশন দিয়ে যাতায়াত করেন: <strong>${st.assigned.join(", ")}</strong> এলাকার যাত্রীরা।` : ""} নিচে এই স্টেশন থেকে বাকি সব স্টেশনের ভাড়া — DMTCL রেটে (কিমি প্রতি ৳৫, নিকটতম ৳১০-এ রাউন্ড, সর্বনিম্ন ৳২০, সর্বোচ্চ ৳১০০)।</p>
+<h2>ভাড়ার তালিকা</h2>
+<div class="tw"><table><tr><th>গন্তব্য স্টেশন</th><th>দূরত্ব</th><th>ভাড়া</th><th>কার্ডে (১০% ছাড়)</th></tr>
+${st.fares.map((f) => `<tr><td>${f.toBn}</td><td>${f.km} কিমি</td><td>৳${f.fare}</td><td>৳${f.cardFare}</td></tr>`).join("\n")}
+</table></div>
+<h2>সময়সূচি</h2>
+<p>${st.scheduleBn}</p>
+<a class="appcta" href="${SITE}/">অ্যাপে আপনার রুটের ভাড়া দেখুন →</a>
+</main>
+${footerHtml}
+<a class="sticky-cta" href="${SITE}/">অ্যাপে আপনার রুটের ভাড়া দেখুন</a>
+</body>
+</html>`;
+
+const metroIndex = `${head("ঢাকা মেট্রোরেলের সব স্টেশন — ভাড়া গাইড | ভাড়াঠিক?", "MRT-6 লাইনের ১৬টি স্টেশনের প্রতিটা থেকে বাকি সব স্টেশনের ভাড়ার তালিকা।", `${SITE}/metro/`)}
+<body>
+${headerHtml}
+<main>
+<h1>মেট্রোরেলের স্টেশনসমূহ (MRT-6)</h1>
+<p>যেকোনো স্টেশন বেছে নিন — সেখান থেকে বাকি সব স্টেশনের ভাড়া, কার্ডের ছাড়সহ।</p>
+${MSTATIONS.map((st) => `<a class="card" href="${SITE}/metro/${st.id}/"><strong>${st.bn} স্টেশন</strong><span>উত্তরা নর্থ থেকে ${st.kmFromStart} কিমি${st.assigned.length ? ` · কাছের এলাকা: ${st.assigned.join(", ")}` : ""}</span></a>`).join("\n")}
+<a class="appcta" href="${SITE}/">অ্যাপে আপনার রুটের ভাড়া দেখুন →</a>
+</main>
+${footerHtml}
+<a class="sticky-cta" href="${SITE}/">অ্যাপে আপনার রুটের ভাড়া দেখুন</a>
 </body>
 </html>`;
 
@@ -372,12 +475,16 @@ const out = (rel, content) => {
 
 for (const a of ARTICLES) out(`blog/${a.slug}/index.html`, page(a));
 for (const r of ROUTES) out(`route/${r.slug}/index.html`, routePage(r));
+for (const c of CORRIDORS) out(`bus/${c.slug}/index.html`, busPage(c));
+for (const st of MSTATIONS) out(`metro/${st.id}/index.html`, metroPage(st));
+out("bus/index.html", busIndex);
+out("metro/index.html", metroIndex);
 out("blog/index.html", indexPage);
 
-const urls = [`${SITE}/`, `${SITE}/blog/`, ...ARTICLES.map((a) => `${SITE}/blog/${a.slug}/`), ...ROUTES.map((r) => `${SITE}/route/${r.slug}/`)];
+const urls = [`${SITE}/`, `${SITE}/blog/`, `${SITE}/bus/`, `${SITE}/metro/`, ...ARTICLES.map((a) => `${SITE}/blog/${a.slug}/`), ...ROUTES.map((r) => `${SITE}/route/${r.slug}/`), ...CORRIDORS.map((c) => `${SITE}/bus/${c.slug}/`), ...MSTATIONS.map((st) => `${SITE}/metro/${st.id}/`)];
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
   urls.map((u) => `  <url><loc>${u}</loc><changefreq>weekly</changefreq></url>`).join("\n")
 }\n</urlset>\n`);
 out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`blog generated: ${ARTICLES.length} articles + ${ROUTES.length} route pages + index + sitemap + robots`);
+console.log(`blog generated: ${ARTICLES.length} articles + ${ROUTES.length} route pages + ${CORRIDORS.length} bus + ${MSTATIONS.length} metro pages + indexes + sitemap + robots`);
