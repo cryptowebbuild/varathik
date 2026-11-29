@@ -77,7 +77,9 @@ function PlacePicker({
       document.removeEventListener("keydown", onKey);
     };
   }, [open ]);
-  const results = useMemo(() => searchPlaces(q).filter((p) => p.id !== exclude).slice(0, 8), [q, exclude]);
+  // সব মিল পাওয়া জায়গাই দেখাও — তালিকা স্ক্রল করা যায় (আগে slice(0, 8) থাকায়
+  // খালি সার্চে মাত্র ৮টা দেখাত, বাকি ৭৫টা শুধু নাম লিখলেই পাওয়া যেত)।
+  const results = useMemo(() => searchPlaces(q).filter((p) => p.id !== exclude), [q, exclude]);
 
   return (
     <div className="picker" ref={rootRef}>
@@ -95,6 +97,7 @@ function PlacePicker({
             value={q}
             onInput={(e) => setQ(e.currentTarget.value)}
           />
+          {!q && <p className="picker-hint">{L ? `মোট ${PLACES.length}টি এলাকা — স্ক্রল করুন, অথবা নাম লিখে খুঁজুন` : `${PLACES.length} areas in all — scroll, or type a name to search`}</p>}
           <ul>
             {results.map((p) => (
               <li key={p.id}>
