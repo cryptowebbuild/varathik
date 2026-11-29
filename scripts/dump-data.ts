@@ -126,6 +126,7 @@ const corridors = BUS_ROUTES.map((route) => {
     firstBn: findPlace(route.stops[0])!.bn,
     lastBn: findPlace(route.stops[route.stops.length - 1])!.bn,
     stopsBn: route.stops.map((id) => findPlace(id)!.bn),
+    stops: route.stops,
     chart: chart.map((row) => ({
       stopBn: findPlace(row.stopId)!.bn,
       km: Math.round(row.km * 10) / 10,
