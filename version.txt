@@ -1,1 +1,1 @@
-varathik v8 - 2026-11-29 (deep SEO: 60 route pages, 30 bus corridor pages, 16 metro station pages)
+varathik v9 - 2026-11-29 (SEO: JSON-LD everywhere, FAQ, related links, custom 404; banner #1; app h1)
