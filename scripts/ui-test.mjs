@@ -6,9 +6,14 @@ const CHROME = "/home/hatch/.cache/ms-playwright/chromium-1248/chrome-linux64/ch
 const BASE = "http://localhost:4173";
 const PORT = 9333;
 
+// প্রতিবার ফ্রেশ প্রোফাইল — পুরনো সার্ভিস-ওয়ার্কার/ক্যাশ যেন টেস্টে ঢুকে না পড়ে,
+// আর আগের কোনো Chrome পোর্ট ধরে রাখলে টেস্ট যেন ভুল সেশনে না ঢোকে।
+import { rmSync } from "node:fs";
+rmSync("/tmp/vt-uitest-profile", { recursive: true, force: true });
 const chrome = spawn(CHROME, [
   "--headless=new", "--no-sandbox", "--disable-gpu",
   `--remote-debugging-port=${PORT}`, "--remote-debugging-address=127.0.0.1",
+  "--user-data-dir=/tmp/vt-uitest-profile",
   "about:blank",
 ], { stdio: "ignore" });
 
@@ -61,6 +66,7 @@ try {
   await send("Page.navigate", { url: BASE + "/" });
   await sleep(2500);
   check("home loads with results", await ev(`document.body.innerText.includes("লোকাল বাস")`));
+  check("exactly one h1 (logo) after render", await ev(`document.querySelectorAll("h1").length === 1`));
   check("default route mirpur-10→motijheel bus ৳33", await ev(`document.body.innerText.includes("৳33")`));
 
   // ২) "বেশি নিয়েছে?" ট্যাব — বাসে ৫০ টাকা লিখলে রায় আসতে হবে (ন্যায্য ৩৩, রাউন্ড ৩৫ → বেশি)
