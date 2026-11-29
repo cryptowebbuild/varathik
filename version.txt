@@ -1,1 +1,1 @@
-varathik v9 - 2026-11-29 (SEO: JSON-LD everywhere, FAQ, related links, custom 404; banner #1; app h1)
+varathik v9.1 - 2026-11-29 (Google Search Console verification added)
