@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cryptowebbuild.github.io/varathik/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://cryptowebbuild.github.io/varathik/blog/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://cryptowebbuild.github.io/varathik/blog/dhaka-bus-fare/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://cryptowebbuild.github.io/varathik/blog/metro-rail-fare-chart/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://cryptowebbuild.github.io/varathik/blog/cng-meter-fare/</loc><changefreq>weekly</changefreq></url>
@@ -22,4 +24,94 @@
   <url><loc>https://cryptowebbuild.github.io/varathik/route/dhanmondi-to-new-market/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://cryptowebbuild.github.io/varathik/route/demra-to-motijheel/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://cryptowebbuild.github.io/varathik/route/kuril-to-motijheel/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-uttara/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-jatrabari/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-new-market/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-shahbag/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-mirpur-1/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-mohakhali/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-azimpur/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-sayedabad/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-farmgate/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-gulistan/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-new-market/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-shahbag/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-mirpur-1/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-mohakhali/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-sayedabad/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-khilgaon/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/motijheel-to-rampura/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-gulistan/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-gabtoli/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-jatrabari/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-airport/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-new-market/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-shahbag/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-mirpur-1/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-banani/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-mohakhali/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-azimpur/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/farmgate-to-sayedabad/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-uttara/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-dhanmondi/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-mohammadpur/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-gabtoli/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-jatrabari/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-airport/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-shahbag/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-mirpur-1/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-banani/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-mohakhali/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-sayedabad/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/gulistan-to-khilgaon/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/uttara-to-jatrabari/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/uttara-to-badda/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/uttara-to-kuril/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/route/uttara-to-airport/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/gabtoli-motijheel/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/mirpur-motijheel/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/pallabi-azimpur/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/uttara-jatrabari/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/uttara-motijheel-progati/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/mohammadpur-motijheel/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/gabtoli-gulistan-satmasjid/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/mirpur-gabtoli-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/khilgaon-sayedabad-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/gulshan-banani-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/mirpur12-motijheel-ecb/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/gabtoli-motijheel-mirpurroad/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/banasree-motijheel/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/uttara-gulshan-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/mirpur-uttara-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/jatrabari-mirpur-long/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/azimpur-gabtoli-west/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/khilgaon-banani-east/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/sav-corridor/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/tongi-corridor/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/rupnagar-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/vasantek-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/hatirjheel-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/mugda-corridor/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/demra-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/sadarghat-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/bosila-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/dhanmondi-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/satrasta-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/bus/dohs-link/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/uttara-north/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/uttara-center/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/uttara-south/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/pallabi/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/mirpur-11/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/mirpur-10/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/kazipara/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/shewrapara/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/agargaon/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/bijoy-sarani/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/farmgate/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/karwan-bazar/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/shahbag/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/du/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/secretariat/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cryptowebbuild.github.io/varathik/metro/motijheel/</loc><changefreq>weekly</changefreq></url>
 </urlset>
