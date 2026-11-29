@@ -197,6 +197,10 @@ th, td { border-bottom:1px solid var(--border); padding:7px 10px; text-align:lef
 th { background:var(--g100); }
 .note { color:var(--muted); font-size:14.5px; }
 .appcta { display:block; text-align:center; background:linear-gradient(120deg,var(--g600),#22c55e); color:#fff; text-decoration:none; font-weight:800; font-size:18px; padding:15px; border-radius:14px; margin:26px 0; box-shadow:0 8px 20px rgba(22,163,74,.35); }
+.faq details { background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:12px 16px; margin:10px 0; }
+.faq summary { font-weight:700; cursor:pointer; color:var(--g950); }
+.faq details p { margin:8px 0 2px; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
 .sticky-cta { display:none; }
 .bar { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--g600),#4ade80); margin-top:5px; min-width:12px; }
 @media (max-width: 640px) {
@@ -308,7 +312,7 @@ const routePage = (r) => {
 </head>
 <body>
 <header><div class="in">
-<a class="logo" href="${SITE}/"><img src="${SITE}/icon.svg" alt="" />ভাড়াঠিক<span class="q">?</span></a>
+<a class="logo" href="${SITE}/"><img src="${SITE}/icon.svg" alt="" /><span>ভাড়াঠিক<span class="q">?</span></span></a>
 <a class="cta" href="${SITE}/?from=${r.fromId}&amp;to=${r.toId}">অ্যাপে এই রুট খুলুন</a>
 </div></header>
 <main>
@@ -325,7 +329,7 @@ ${r.transfer && !r.buses.length ? `<h2>বদলি করে বাসে</h2><
 ${faq.map(([q, ans]) => `<h3>${q}</h3><p>${ans}</p>`).join("\n")}
 </div>
 <h2>আরও জনপ্রিয় রুট</h2>
-${ROUTES.filter((x) => x.slug !== r.slug).slice(0, 6).map((x) => `<a class="card" href="${SITE}/route/${x.slug}/"><strong>${x.fromBn} → ${x.toBn} ভাড়া</strong><span>সবচেয়ে সস্তা: ${x.cheapest.titleBn} ৳${x.cheapest.fare}</span></a>`).join("\n")}
+${[...ROUTES.filter((x) => x.slug !== r.slug && (x.fromId === r.fromId || x.toId === r.toId || x.fromId === r.toId || x.toId === r.fromId)), ...ROUTES.filter((x) => x.slug !== r.slug && !(x.fromId === r.fromId || x.toId === r.toId || x.fromId === r.toId || x.toId === r.fromId))].slice(0, 6).map((x) => `<a class="card" href="${SITE}/route/${x.slug}/"><strong>${x.fromBn} → ${x.toBn} ভাড়া</strong><span>সবচেয়ে সস্তা: ${x.cheapest.titleBn} ৳${x.cheapest.fare}</span></a>`).join("\n")}
 </main>
 <footer>ভাড়াঠিক? — BRTA ও DMTCL-এর প্রকাশিত সরকারি রেট থেকে হিসাব করা ভাড়া। <a href="${SITE}/">অ্যাপে ফিরে যান</a> · তৈরি: <a href="https://cryptowebbuild.com/">CryptoWebBuild</a></footer>
 <a class="sticky-cta" href="${SITE}/?from=${r.fromId}&amp;to=${r.toId}">অ্যাপে ${r.fromBn} → ${r.toBn} ভাড়া দেখুন</a>
@@ -348,6 +352,7 @@ const indexPage = `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="${SITE}/icon.svg" />
 <style>${CSS}</style>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "ভাড়া গাইড ও ব্লগ — ভাড়াঠিক?", itemListElement: ARTICLES.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.title, url: `${SITE}/blog/${a.slug}/` })) })}</script>
 </head>
 <body>
 <header><div class="in">
@@ -373,7 +378,7 @@ ${ROUTES.map((x) => `<a class="card" href="${SITE}/route/${x.slug}/"><strong>${x
 
 
 // ---------- বাস করিডর পেজ ----------
-const head = (title, desc, url) => `<!doctype html>
+const head = (title, desc, url, ld = "") => `<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8" />
@@ -388,6 +393,7 @@ const head = (title, desc, url) => `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="${SITE}/icon.svg" />
 <style>${CSS}</style>
+${ld ? `<script type="application/ld+json">${ld}</script>` : ""}
 </head>`;
 const headerHtml = `<header><div class="in">
 <a class="logo" href="${SITE}/"><img src="${SITE}/icon.svg" alt="" /><span>ভাড়াঠিক<span class="q">?</span></span></a>
@@ -395,7 +401,25 @@ const headerHtml = `<header><div class="in">
 </div></header>`;
 const footerHtml = `<footer>ভাড়াঠিক? — ঠকবেন না, জেনে উঠুন। তৈরি: <a href="https://cryptowebbuild.com/">CryptoWebBuild</a></footer>`;
 
-const busPage = (c) => `${head(`${c.nameBn} বাস রুট — সব স্টপ ও ভাড়ার চার্ট | ভাড়াঠিক?`, `${c.nameBn} করিডরের সব স্টপ, স্টপভিত্তিক BRTA ভাড়া চার্ট ও বাসের তালিকা। মোট দূরত্ব ${c.totalKm} কিমি, ${c.stopsBn.length}টি স্টপ।`, `${SITE}/bus/${c.slug}/`)}
+const busFaq = (c) => [
+  [`${c.firstBn} থেকে ${c.lastBn} বাস ভাড়া কত?`, `BRTA রেটে (কিমি প্রতি ৳২.৭০, সর্বনিম্ন ৳১০) পুরো করিডরের ভাড়া ৳${c.chart[c.chart.length - 1].fare} — দূরত্ব ${c.totalKm} কিমি। মাঝের স্টপের ভাড়া নিচের চার্টে আছে।`],
+  [`এই করিডরে কোন কোন বাস চলে?`, `এই করিডরে চলা বাসের উদাহরণ: ${c.examples.join(", ")}। সব বাস একই সরকারি রেটে ভাড়া নেওয়ার কথা।`],
+];
+const busLd = (c) => JSON.stringify({ "@context": "https://schema.org", "@graph": [
+  { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "ভাড়াঠিক?", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "বাস করিডর", item: `${SITE}/bus/` },
+    { "@type": "ListItem", position: 3, name: c.nameBn, item: `${SITE}/bus/${c.slug}/` } ] },
+  { "@type": "FAQPage", mainEntity: busFaq(c).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+] });
+const relatedCorridors = (c) => CORRIDORS
+  .filter((x) => x.slug !== c.slug)
+  .map((x) => ({ x, shared: x.stops.filter((id) => c.stops.includes(id)).length }))
+  .filter((r) => r.shared >= 2)
+  .sort((a, b) => b.shared - a.shared)
+  .slice(0, 3)
+  .map((r) => r.x);
+const busPage = (c) => `${head(`${c.nameBn} বাস রুট — সব স্টপ ও ভাড়ার চার্ট | ভাড়াঠিক?`, `${c.nameBn} করিডরের সব স্টপ, স্টপভিত্তিক BRTA ভাড়া চার্ট ও বাসের তালিকা। মোট দূরত্ব ${c.totalKm} কিমি, ${c.stopsBn.length}টি স্টপ।`, `${SITE}/bus/${c.slug}/`, busLd(c))}
 <body>
 ${headerHtml}
 <main>
@@ -411,13 +435,19 @@ ${c.chart.map((r) => `<tr><td>${r.stopBn}</td><td>${r.km} কিমি</td><td>�
 </table></div>
 <p class="note">চার্টের ভাড়া BRTA রেটে হিসাব করা — অফিসিয়াল স্টপভিত্তিক তালিকা নয়। বাসে ওঠার আগে কন্ডাক্টরের চার্টের সঙ্গে মিলিয়ে নিন।</p>
 <a class="appcta" href="${SITE}/?from=${c.firstId}&to=${c.lastId}&lang=bn">অ্যাপে ${c.firstBn} → ${c.lastBn} ভাড়া দেখুন →</a>
+<h2>সাধারণ প্রশ্ন</h2>
+<div class="faq">
+${busFaq(c).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n")}
+</div>
+${relatedCorridors(c).length ? `<h2>সম্পর্কিত করিডর</h2>
+${relatedCorridors(c).map((x) => `<a class="card" href="${SITE}/bus/${x.slug}/"><strong>${x.nameBn}</strong><span>${x.firstBn} → ${x.lastBn} · ${x.stopsBn.length}টি স্টপ · ${x.totalKm} কিমি</span></a>`).join("\n")}` : ""}
 </main>
 ${footerHtml}
 <a class="sticky-cta" href="${SITE}/?from=${c.firstId}&to=${c.lastId}&lang=bn">অ্যাপে এই রুটের ভাড়া দেখুন</a>
 </body>
 </html>`;
 
-const busIndex = `${head("ঢাকার সব বাস করিডর — স্টপ ও ভাড়ার চার্ট | ভাড়াঠিক?", "ঢাকার ৩০টি প্রধান বাস করিডরের সব স্টপ আর স্টপভিত্তিক ভাড়ার চার্ট এক জায়গায়।", `${SITE}/bus/`)}
+const busIndex = `${head("ঢাকার সব বাস করিডর — স্টপ ও ভাড়ার চার্ট | ভাড়াঠিক?", "ঢাকার ৩০টি প্রধান বাস করিডরের সব স্টপ আর স্টপভিত্তিক ভাড়ার চার্ট এক জায়গায়।", `${SITE}/bus/`, JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: CORRIDORS.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.nameBn, url: `${SITE}/bus/${c.slug}/` })) }))}
 <body>
 ${headerHtml}
 <main>
@@ -432,7 +462,21 @@ ${footerHtml}
 </html>`;
 
 // ---------- মেট্রো স্টেশন পেজ ----------
-const metroPage = (st) => `${head(`${st.bn} মেট্রো স্টেশন — সব স্টেশনের ভাড়া | ভাড়াঠিক?`, `${st.bn} স্টেশন থেকে বাকি সব স্টেশনের মেট্রো ভাড়া, MRT/Rapid Pass-এর ১০% ছাড়সহ।`, `${SITE}/metro/${st.id}/`)}
+const metroFaq = (st) => {
+  const dest = st.id === "motijheel" ? st.fares.find((f) => f.toBn === "উত্তরা নর্থ") : st.fares.find((f) => f.toBn === "মতিঝিল");
+  return [
+    [`${st.bn} থেকে ${dest.toBn} মেট্রো ভাড়া কত?`, `ভাড়া ৳${dest.fare} (দূরত্ব ${dest.km} কিমি)। MRT Pass / Rapid Pass থাকলে ১০% ছাড়ে ৳${dest.cardFare}।`],
+    [`MRT Pass / Rapid Pass-এ কত ছাড় মেলে?`, `সব ভাড়ায় ১০% ছাড়। যেমন এই স্টেশন থেকে সবচেয়ে দূরের ভাড়া ৳${Math.max(...st.fares.map((f) => f.fare))} কার্ডে হয় ৳${Math.max(...st.fares.map((f) => f.cardFare))}।`],
+  ];
+};
+const metroLd = (st) => JSON.stringify({ "@context": "https://schema.org", "@graph": [
+  { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "ভাড়াঠিক?", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "মেট্রো স্টেশন", item: `${SITE}/metro/` },
+    { "@type": "ListItem", position: 3, name: st.bn, item: `${SITE}/metro/${st.id}/` } ] },
+  { "@type": "FAQPage", mainEntity: metroFaq(st).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+] });
+const metroPage = (st) => `${head(`${st.bn} মেট্রো স্টেশন — সব স্টেশনের ভাড়া | ভাড়াঠিক?`, `${st.bn} স্টেশন থেকে বাকি সব স্টেশনের মেট্রো ভাড়া, MRT/Rapid Pass-এর ১০% ছাড়সহ।`, `${SITE}/metro/${st.id}/`, metroLd(st))}
 <body>
 ${headerHtml}
 <main>
@@ -445,6 +489,13 @@ ${st.fares.map((f) => `<tr><td>${f.toBn}</td><td>${f.km} কিমি</td><td>�
 </table></div>
 <h2>সময়সূচি</h2>
 <p>${st.scheduleBn}</p>
+<h2>সাধারণ প্রশ্ন</h2>
+<div class="faq">
+${metroFaq(st).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n")}
+</div>
+${(() => { const i = MSTATIONS.findIndex((x) => x.id === st.id); const prev = MSTATIONS[i - 1]; const next = MSTATIONS[i + 1]; return (prev || next) ? `<h2>পাশের স্টেশন</h2>
+${prev ? `<a class="card" href="${SITE}/metro/${prev.id}/"><strong>← ${prev.bn} স্টেশন</strong><span>এই লাইনে আগের স্টেশন — সেখানকার ভাড়ার তালিকা</span></a>` : ""}
+${next ? `<a class="card" href="${SITE}/metro/${next.id}/"><strong>${next.bn} স্টেশন →</strong><span>এই লাইনে পরের স্টেশন — সেখানকার ভাড়ার তালিকা</span></a>` : ""}` : ""; })()}
 <a class="appcta" href="${SITE}/">অ্যাপে আপনার রুটের ভাড়া দেখুন →</a>
 </main>
 ${footerHtml}
@@ -452,7 +503,7 @@ ${footerHtml}
 </body>
 </html>`;
 
-const metroIndex = `${head("ঢাকা মেট্রোরেলের সব স্টেশন — ভাড়া গাইড | ভাড়াঠিক?", "MRT-6 লাইনের ১৬টি স্টেশনের প্রতিটা থেকে বাকি সব স্টেশনের ভাড়ার তালিকা।", `${SITE}/metro/`)}
+const metroIndex = `${head("ঢাকা মেট্রোরেলের সব স্টেশন — ভাড়া গাইড | ভাড়াঠিক?", "MRT-6 লাইনের ১৬টি স্টেশনের প্রতিটা থেকে বাকি সব স্টেশনের ভাড়ার তালিকা।", `${SITE}/metro/`, JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: MSTATIONS.map((st, i) => ({ "@type": "ListItem", position: i + 1, name: `${st.bn} স্টেশন`, url: `${SITE}/metro/${st.id}/` })) }))}
 <body>
 ${headerHtml}
 <main>
@@ -477,6 +528,21 @@ for (const a of ARTICLES) out(`blog/${a.slug}/index.html`, page(a));
 for (const r of ROUTES) out(`route/${r.slug}/index.html`, routePage(r));
 for (const c of CORRIDORS) out(`bus/${c.slug}/index.html`, busPage(c));
 for (const st of MSTATIONS) out(`metro/${st.id}/index.html`, metroPage(st));
+const notFound = `${head("পেজটি পাওয়া যায়নি — ভাড়াঠিক?", "এই ঠিকানায় কোনো পেজ নেই। অ্যাপে গিয়ে যেকোনো রুটের ভাড়া দেখুন।", `${SITE}/404.html`)}
+<body>
+${headerHtml}
+<main>
+<h1>এই পেজটি নেই</h1>
+<p>ঠিকানাটা ভুল হতে পারে, বা পেজটি সরে গেছে। নিচের যেকোনো জায়গা থেকে আবার শুরু করুন:</p>
+<a class="card" href="${SITE}/"><strong>ভাড়াঠিক? অ্যাপ</strong><span>বাস, মেট্রো, CNG ও রিকশার ভাড়া যাচাই করুন</span></a>
+<a class="card" href="${SITE}/bus/"><strong>বাস করিডরসমূহ</strong><span>সব করিডরের স্টপ ও ভাড়ার চার্ট</span></a>
+<a class="card" href="${SITE}/metro/"><strong>মেট্রো স্টেশনসমূহ</strong><span>স্টেশনভিত্তিক ভাড়ার তালিকা</span></a>
+<a class="card" href="${SITE}/blog/"><strong>ভাড়া গাইড ও ব্লগ</strong><span>সরকারি রেটের পূর্ণ গাইড</span></a>
+</main>
+${footerHtml}
+</body>
+</html>`;
+out("404.html", notFound);
 out("bus/index.html", busIndex);
 out("metro/index.html", metroIndex);
 out("blog/index.html", indexPage);
