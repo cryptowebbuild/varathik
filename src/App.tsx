@@ -233,10 +233,10 @@ export default function App() {
               <button type="button" className="tool-btn" aria-label={L ? "ডার্ক মোড" : "Dark mode"} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>}</button>
               <button type="button" className="tool-btn lang-btn" aria-label="Language" onClick={() => setLang(L ? "en" : "bn")}>{L ? "EN" : "বাংলা"}</button>
             </div>
-            <div className="logo">
+            <h1 className="logo">
               <img className="logo-mark" src={import.meta.env.BASE_URL + "icon.svg"} alt="" />
               <span>{L ? "ভাড়াঠিক" : "VaraThik"}<span className="q">?</span></span>
-            </div>
+            </h1>
             <p className="tagline">{L ? "ঠকবেন না, জেনে উঠুন — বাস · মেট্রো · CNG · রিকশার সঠিক ভাড়া এক জায়গায়" : "Know before you ride — the right fare for bus, metro, CNG & rickshaw in one place"}</p>
             <div className="stats">
               <div><strong>{PLACES.length}{L ? "টি" : ""}</strong><span>{L ? "এলাকা" : "areas"}</span></div>
@@ -302,7 +302,7 @@ export default function App() {
         {/* ===== ভোটের আহ্বান ব্যানার ===== */}
         {!voteX && (
           <div className="vote-banner">
-            <span>{L ? "অ্যাপটা কাজে লাগছে? Arohon 'Build for Bangladesh'-এ ভাড়াঠিক? টপ-৩-তে আছে — একটা ভোট দিয়ে টপ-২-এ তুলুন!" : "Finding this useful? VaraThik is in the top 3 on the Arohon 'Build for Bangladesh' leaderboard — one vote lifts it into the top 2!"}</span>
+            <span>{L ? "অ্যাপটা কাজে লাগছে? Arohon 'Build for Bangladesh'-এ ভাড়াঠিক? এখন Arohon লিডারবোর্ডে ১ নম্বরে — একটা ভোট দিয়ে শীর্ষেই ধরে রাখুন!" : "Finding this useful? VaraThik is now #1 on the Arohon 'Build for Bangladesh' leaderboard — one vote keeps it on top!"}</span>
             <a href="https://arohon.co/challenges/build-for-bangladesh" target="_blank" rel="noreferrer">{L ? "🗳️ ভোট দিন" : "🗳️ Vote now"}</a>
             <button type="button" aria-label={L ? "বন্ধ করুন" : "Close"} onClick={() => { setVoteX(true); store.set("vt-vote-x", "1"); }}>×</button>
           </div>
