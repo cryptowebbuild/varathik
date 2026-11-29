@@ -8,6 +8,8 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { PLACES, findPlace } from "../src/data/places";
 import { computeResults, transferFareFor } from "../src/lib/fare";
+import { BUS_ROUTES, chartFor } from "../src/data/busRoutes";
+import { METRO_STATIONS, METRO_SCHEDULE, metroFare } from "../src/data/metro";
 
 // যেসব রুটের আলাদা পেজ হবে (মানুষ সার্চে এভাবেই খোঁজে)
 const PAIRS: Array<[string, string]> = [
@@ -29,10 +31,29 @@ const PAIRS: Array<[string, string]> = [
   ["kuril", "motijheel"],
 ];
 
+// ---------- আরও রুট পেজ: জনপ্রিয় হাবগুলোর জোড়া (সরাসরি বাস বা মেট্রো থাকলেই) ----------
+const HUBS = ["mirpur-10", "motijheel", "farmgate", "gulistan", "uttara", "dhanmondi", "mohammadpur",
+  "gabtoli", "jatrabari", "badda", "kuril", "airport", "new-market", "shahbag", "mirpur-1",
+  "savar", "tongi", "banani", "mohakhali", "azimpur", "sayedabad", "demra", "khilgaon", "rampura"];
+const seenPair = new Set(PAIRS.map(([a, b]) => `${a}>${b}`));
+const extraPairs: Array<[string, string]> = [];
+for (const a of HUBS) {
+  for (const b of HUBS) {
+    if (a === b || seenPair.has(`${a}>${b}`) || seenPair.has(`${b}>${a}`)) continue;
+    const res = computeResults(a, b);
+    const hasDirectBus = (res.find((r) => r.mode === "bus")?.buses?.length ?? 0) > 0;
+    const hasMetro = res.some((r) => r.mode === "metro");
+    if (!hasDirectBus && !hasMetro) continue;
+    seenPair.add(`${a}>${b}`);
+    extraPairs.push([a, b]);
+  }
+}
+const ALL_PAIRS: Array<[string, string]> = [...PAIRS, ...extraPairs].slice(0, 60);
+
 const valid = new Set(PLACES.map((p) => p.id));
 const routes = [];
 
-for (const [fromId, toId] of PAIRS) {
+for (const [fromId, toId] of ALL_PAIRS) {
   if (!valid.has(fromId) || !valid.has(toId)) {
     console.warn("skip (unknown place):", fromId, toId);
     continue;
@@ -90,3 +111,39 @@ const distDir = join(process.cwd(), "dist");
 mkdirSync(distDir, { recursive: true });
 writeFileSync(join(distDir, "routes-data.json"), JSON.stringify(routes, null, 1));
 console.log(`routes-data: ${routes.length} routes dumped`);
+
+// ---------- বাস করিডর পেজের ডেটা (প্রতিটা রুটের পূর্ণ স্টপ-চার্ট) ----------
+const corridors = BUS_ROUTES.map((route) => {
+  const totalKm = Math.round(route.segmentKm.reduce((x, y) => x + y, 0) * 10) / 10;
+  const chart = chartFor({ route, km: totalKm, fromIdx: 0, toIdx: route.stops.length - 1, directionStops: route.stops });
+  return {
+    slug: route.id,
+    nameBn: route.nameBn,
+    examples: route.examples,
+    totalKm,
+    firstId: route.stops[0],
+    lastId: route.stops[route.stops.length - 1],
+    firstBn: findPlace(route.stops[0])!.bn,
+    lastBn: findPlace(route.stops[route.stops.length - 1])!.bn,
+    stopsBn: route.stops.map((id) => findPlace(id)!.bn),
+    chart: chart.map((row) => ({
+      stopBn: findPlace(row.stopId)!.bn,
+      km: Math.round(row.km * 10) / 10,
+      fare: row.fare,
+    })),
+  };
+});
+writeFileSync(join(distDir, "corridors-data.json"), JSON.stringify(corridors, null, 1));
+console.log(`corridors-data: ${corridors.length} corridors dumped`);
+
+// ---------- মেট্রো স্টেশন পেজের ডেটা (সব স্টেশনের ভাড়া + কাছের এলাকা) ----------
+const stations = METRO_STATIONS.map((st) => {
+  const fares = METRO_STATIONS.filter((o) => o.id !== st.id).map((o) => {
+    const f = metroFare(st.id, o.id)!;
+    return { toBn: o.bn, km: f.km, fare: f.fare, cardFare: Math.round(f.fare * 0.9) };
+  });
+  const assigned = PLACES.filter((pl) => pl.metro === st.id).map((pl) => pl.bn);
+  return { id: st.id, bn: st.bn, en: st.en, kmFromStart: st.kmFromStart, fares, assigned, scheduleBn: METRO_SCHEDULE.bn };
+});
+writeFileSync(join(distDir, "stations-data.json"), JSON.stringify(stations, null, 1));
+console.log(`stations-data: ${stations.length} stations dumped`);
