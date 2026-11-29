@@ -80,6 +80,30 @@ if (computeResults("mirpur-6", "mirpur-10").some((m) => m.mode === "metro")) pro
 if (cngFareForKm(13.3, 10) !== 196) problems.push("F3: CNG waiting minutes must change the fare (13.3km + 10min = 196)");
 if (busKmFor("mirpur-10", "motijheel") !== 12.1) problems.push("anchor: mirpur-10->motijheel bus km must stay 12.1");
 
+// ---------- SEO পরীক্ষা: তৈরি হওয়া প্রতিটা স্ট্যাটিক পেজ ----------
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join as pathJoin } from "node:path";
+const distDir2 = pathJoin(process.cwd(), "dist");
+const htmlFiles: string[] = [];
+const walk = (dir: string) => {
+  if (!existsSync(dir)) return;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const f = pathJoin(dir, e.name);
+    if (e.isDirectory()) walk(f);
+    else if (e.name.endsWith(".html")) htmlFiles.push(f);
+  }
+};
+walk(distDir2);
+for (const f of htmlFiles) {
+  const html = readFileSync(f, "utf8");
+  const rel = f.slice(distDir2.length);
+  if (!/<title>[^<]+<\/title>/.test(html)) problems.push(`SEO no title ${rel}`);
+  if ((html.match(/<h1[ >]/g) ?? []).length !== 1) problems.push(`SEO h1 count ${rel}`);
+  if (!html.includes('rel="canonical"')) problems.push(`SEO no canonical ${rel}`);
+  if (!html.includes("application/ld+json") && !rel.endsWith("404.html")) problems.push(`SEO no JSON-LD ${rel}`);
+  if (!html.includes('name="description"')) problems.push(`SEO no description ${rel}`);
+}
+
 console.log(`places=${PLACES.length} routes=${BUS_ROUTES.length} pairs=${pairs} metroPairs=${withMetro} transferOnlyPairs=${withTransferOnly}`);
 console.log(`PROBLEMS (${problems.length}):`);
 for (const p of problems.slice(0, 40)) console.log("  ✗", p);
