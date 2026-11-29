@@ -39,6 +39,10 @@ th, td { border-bottom:1px solid var(--border); padding:7px 10px; text-align:lef
 th { background:var(--g100); }
 .note { color:var(--muted); font-size:14.5px; }
 .appcta { display:block; text-align:center; background:linear-gradient(120deg,var(--g600),#22c55e); color:#fff; text-decoration:none; font-weight:800; font-size:18px; padding:15px; border-radius:14px; margin:26px 0; box-shadow:0 8px 20px rgba(22,163,74,.35); }
+.faq details { background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:12px 16px; margin:10px 0; }
+.faq summary { font-weight:700; cursor:pointer; color:var(--g950); }
+.faq details p { margin:8px 0 2px; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
 .sticky-cta { display:none; }
 .bar { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--g600),#4ade80); margin-top:5px; min-width:12px; }
 @media (max-width: 640px) {
@@ -59,7 +63,7 @@ footer a { color:var(--g600); }
 </head>
 <body>
 <header><div class="in">
-<a class="logo" href="https://cryptowebbuild.github.io/varathik/"><img src="https://cryptowebbuild.github.io/varathik/icon.svg" alt="" />ভাড়াঠিক<span class="q">?</span></a>
+<a class="logo" href="https://cryptowebbuild.github.io/varathik/"><img src="https://cryptowebbuild.github.io/varathik/icon.svg" alt="" /><span>ভাড়াঠিক<span class="q">?</span></span></a>
 <a class="cta" href="https://cryptowebbuild.github.io/varathik/?from=farmgate&amp;to=new-market">অ্যাপে এই রুট খুলুন</a>
 </div></header>
 <main>
@@ -78,12 +82,12 @@ footer a { color:var(--g600); }
 <h3>ফার্মগেট থেকে নিউ মার্কেট CNG ভাড়া কত?</h3><p>মিটার ভাড়া প্রায় ৳58 (দূরত্ব 3.5 কিমি; প্রথম ২ কিমি ৳৪০, এরপর কিমি প্রতি ৳১২, জ্যামে অপেক্ষা ৳২/মিনিট অতিরিক্ত)।</p>
 </div>
 <h2>আরও জনপ্রিয় রুট</h2>
-<a class="card" href="https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-motijheel/"><strong>মিরপুর ১০ → মতিঝিল ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳33</span></a>
-<a class="card" href="https://cryptowebbuild.github.io/varathik/route/uttara-to-motijheel/"><strong>উত্তরা → মতিঝিল ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳53</span></a>
-<a class="card" href="https://cryptowebbuild.github.io/varathik/route/dhanmondi-to-motijheel/"><strong>ধানমন্ডি → মতিঝিল ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳20</span></a>
-<a class="card" href="https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-gulistan/"><strong>মিরপুর ১০ → গুলিস্তান ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳34</span></a>
-<a class="card" href="https://cryptowebbuild.github.io/varathik/route/gabtoli-to-motijheel/"><strong>গাবতলী → মতিঝিল ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳33</span></a>
-<a class="card" href="https://cryptowebbuild.github.io/varathik/route/mohammadpur-to-motijheel/"><strong>মোহাম্মদপুর → মতিঝিল ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳28</span></a>
+<a class="card" href="https://cryptowebbuild.github.io/varathik/route/uttara-to-farmgate/"><strong>উত্তরা → ফার্মগেট ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳42</span></a>
+<a class="card" href="https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-farmgate/"><strong>মিরপুর ১০ → ফার্মগেট ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳18</span></a>
+<a class="card" href="https://cryptowebbuild.github.io/varathik/route/dhanmondi-to-new-market/"><strong>ধানমন্ডি → নিউ মার্কেট ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳10</span></a>
+<a class="card" href="https://cryptowebbuild.github.io/varathik/route/mirpur-10-to-new-market/"><strong>মিরপুর ১০ → নিউ মার্কেট ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳27</span></a>
+<a class="card" href="https://cryptowebbuild.github.io/varathik/route/motijheel-to-farmgate/"><strong>মতিঝিল → ফার্মগেট ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳15</span></a>
+<a class="card" href="https://cryptowebbuild.github.io/varathik/route/motijheel-to-new-market/"><strong>মতিঝিল → নিউ মার্কেট ভাড়া</strong><span>সবচেয়ে সস্তা: লোকাল বাস ৳14</span></a>
 </main>
 <footer>ভাড়াঠিক? — BRTA ও DMTCL-এর প্রকাশিত সরকারি রেট থেকে হিসাব করা ভাড়া। <a href="https://cryptowebbuild.github.io/varathik/">অ্যাপে ফিরে যান</a> · তৈরি: <a href="https://cryptowebbuild.com/">CryptoWebBuild</a></footer>
 <a class="sticky-cta" href="https://cryptowebbuild.github.io/varathik/?from=farmgate&amp;to=new-market">অ্যাপে ফার্মগেট → নিউ মার্কেট ভাড়া দেখুন</a>
