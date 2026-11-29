@@ -608,6 +608,7 @@ export default function App() {
         </div>
         <p>{L ? "ভাড়াঠিক? — Build for Bangladesh চ্যালেঞ্জের জন্য তৈরি · ডেটা: BRTA, DMTCL, OpenStreetMap" : "VaraThik — built for the Build for Bangladesh challenge · Data: BRTA, DMTCL, OpenStreetMap"}</p>
         <p><a href={import.meta.env.BASE_URL + "blog/"}>{L ? "ভাড়া গাইড ও ব্লগ — বাস, মেট্রো, CNG, রিকশার পূর্ণ চার্ট" : "Fare guides & blog — full bus, metro, CNG & rickshaw charts"}</a></p>
+        <p><a href={import.meta.env.BASE_URL + "bus/"}>{L ? "সব বাস করিডর — স্টপ ও ভাড়ার চার্ট" : "All bus corridors — stops & fare charts"}</a> · <a href={import.meta.env.BASE_URL + "metro/"}>{L ? "মেট্রো স্টেশন গাইড — স্টেশনভিত্তিক ভাড়া" : "Metro station guide — fares by station"}</a></p>
         <p className="places-count">{L ? `এখন ${PLACES.length}টি এলাকা · ${BUS_ROUTES.length}টি বাস করিডর · ঢাকা শহর · ` : `Now ${PLACES.length} areas · ${BUS_ROUTES.length} bus corridors · Dhaka · `}<a href="https://github.com/cryptowebbuild/varathik" target="_blank" rel="noreferrer">{L ? "GitHub-এ কোড দেখুন" : "View the code on GitHub"}</a></p>
         <a className="credit" href="https://cryptowebbuild.com/" target="_blank" rel="noreferrer">
           <span className="credit-top">{L ? "⚡ তৈরি ও পরিচালনায়" : "⚡ Built & run by"}</span>
