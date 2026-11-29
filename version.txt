@@ -1,1 +1,1 @@
-varathik v7.4 - 2026-11-27 (bug fixes F1/F5/F6/F7 + v7.3 premium brand refresh)
+varathik v8 - 2026-11-29 (deep SEO: 60 route pages, 30 bus corridor pages, 16 metro station pages)
