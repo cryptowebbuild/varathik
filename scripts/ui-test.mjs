@@ -102,6 +102,13 @@ try {
   // ৬) পিকার: সার্চ করে জায়গা বদল
   await send("Page.navigate", { url: BASE + "/?lang=bn" });
   await sleep(2000);
+  // ৬ক) খালি সার্চে সব এলাকা তালিকায় আসে কিনা (আগে slice(0,8)-এ আটকে ছিল)
+  await ev(`document.querySelectorAll('.picker-btn')[0].click()`);
+  let optCount = 0;
+  for (let i = 0; i < 10; i++) { await sleep(400); optCount = await ev(`document.querySelectorAll(".picker-pop li").length`); if (optCount > 0) break; }
+  check("picker shows all areas on empty search (>50)", optCount > 50, `count=${optCount}`);
+  await ev(`document.querySelectorAll('.picker-btn')[0].click()`);
+  await sleep(300);
   await ev(`document.querySelectorAll('.picker-btn')[0].click()`);
   await sleep(300);
   await ev(`document.querySelector('.picker-pop input').focus()`);
