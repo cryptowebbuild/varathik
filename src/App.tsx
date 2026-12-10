@@ -305,7 +305,7 @@ export default function App() {
         {/* ===== ভোটের আহ্বান ব্যানার ===== */}
         {!voteX && (
           <div className="vote-banner">
-            <span>{L ? "অ্যাপটা কাজে লাগছে? Arohon 'Build for Bangladesh'-এ ভাড়াঠিক? এখন Arohon লিডারবোর্ডে ১ নম্বরে — একটা ভোট দিয়ে শীর্ষেই ধরে রাখুন!" : "Finding this useful? VaraThik is now #1 on the Arohon 'Build for Bangladesh' leaderboard — one vote keeps it on top!"}</span>
+            <span>{L ? "অ্যাপটা কাজে লাগছে? Arohon 'Build for Bangladesh'-এ ভাড়াঠিক?-কে একটা ভোট দিন" : "Finding this useful? Give VaraThik a vote in Arohon 'Build for Bangladesh'"}</span>
             <a href="https://arohon.co/challenges/build-for-bangladesh" target="_blank" rel="noreferrer">{L ? "🗳️ ভোট দিন" : "🗳️ Vote now"}</a>
             <button type="button" aria-label={L ? "বন্ধ করুন" : "Close"} onClick={() => { setVoteX(true); store.set("vt-vote-x", "1"); }}>×</button>
           </div>
